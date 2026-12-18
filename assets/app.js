@@ -211,6 +211,21 @@ function judge(){
  const fruitNames=defs.filter(d=>d.type==="fruit").map(d=>d.name);
  const fruitExtras=["투게더 아이스크림","꿀","초콜릿","요거트","생크림","잼","시나몬","우유"];
  const recipes=[
+{"name":"김치볶음밥","required":["밥","김치"],"oneOf":[],"optional":["달걀","대파","양파","참기름","김","간장"],"forbidden":["브라우니 믹스","스파게티 면"],"idealMin":2,"idealMax":6},
+{"name":"새우 볶음밥","required":["밥","새우"],"oneOf":[],"optional":["달걀","당근","대파","양파","간장"],"forbidden":["브라우니 믹스","스파게티 면"],"idealMin":2,"idealMax":6},
+{"name":"두부 채소 접시","required":["두부","브로콜리"],"oneOf":[],"optional":["콩나물","당근","간장","참기름","대파"],"forbidden":["브라우니 믹스","스파게티 면"],"idealMin":2,"idealMax":6},
+{"name":"치즈 오믈렛","required":["달걀","체다 치즈"],"oneOf":[],"optional":["우유","버터","양파","시금치","소금"],"forbidden":["브라우니 믹스","스파게티 면"],"idealMin":2,"idealMax":6},
+{"name":"우동","required":["우동 면","물"],"oneOf":[],"optional":["대파","달걀","양파","간장","새우"],"forbidden":["브라우니 믹스","스파게티 면"],"idealMin":2,"idealMax":6},
+{"name":"떡 요리","required":["떡","고추장"],"oneOf":[],"optional":["양배추","대파","양파","달걀","소금"],"forbidden":["브라우니 믹스","스파게티 면"],"idealMin":2,"idealMax":6},
+{"name":"감자 치즈","required":["감자","모짜렐라"],"oneOf":[],"optional":["버터","우유","소금","후추"],"forbidden":["브라우니 믹스","스파게티 면"],"idealMin":2,"idealMax":6},
+{"name":"아보카도 토스트","required":["식빵","아보카도"],"oneOf":[],"optional":["달걀","토마토","레몬","소금"],"forbidden":["브라우니 믹스","스파게티 면"],"idealMin":2,"idealMax":6},
+{"name":"연어 라이스","required":["밥","연어"],"oneOf":[],"optional":["오이","김","간장","참기름","레몬"],"forbidden":["브라우니 믹스","스파게티 면"],"idealMin":2,"idealMax":6},
+{"name":"토마토 샐러드","required":["토마토","상추"],"oneOf":[],"optional":["오이","올리브유","식초","파프리카"],"forbidden":["브라우니 믹스","스파게티 면"],"idealMin":2,"idealMax":6},
+{"name":"치즈 또띠아","required":["또띠아","체다 치즈"],"oneOf":[],"optional":["양파","파프리카","토마토","닭고기"],"forbidden":["브라우니 믹스","스파게티 면"],"idealMin":2,"idealMax":6},
+{"name":"바나나 팬케이크","required":["바나나","밀가루","달걀"],"oneOf":[],"optional":["우유","버터","꿀","시나몬"],"forbidden":["브라우니 믹스","스파게티 면"],"idealMin":3,"idealMax":7},
+{"name":"햄치즈 샌드위치","required":["식빵","햄","체다 치즈"],"oneOf":[],"optional":["상추","마요네즈","토마토","오이"],"forbidden":["브라우니 믹스","스파게티 면"],"idealMin":3,"idealMax":7},
+{"name":"고구마 디저트","required":["고구마","꿀"],"oneOf":[],"optional":["버터","우유","시나몬"],"forbidden":["브라우니 믹스","스파게티 면"],"idealMin":2,"idealMax":6},
+{"name":"된장 채소 요리","required":["된장","애호박","두부"],"oneOf":[],"optional":["대파","양파","물"],"forbidden":["브라우니 믹스","스파게티 면"],"idealMin":3,"idealMax":7},
 {name:"과일 디저트",required:[],oneOf:[fruitNames],optional:[...fruitNames,...fruitExtras],forbidden:["간장","양념된 고기","닭고기","새우","소시지","토마토 소스"],idealMin:2,idealMax:4},
 {name:"달걀 채소밥",required:["밥","달걀"],oneOf:[],optional:["당근","대파","양파","간장","소금","버터","시금치"],forbidden:["브라우니 믹스","투게더 아이스크림","초콜릿","꿀"],idealMin:2,idealMax:6},
 {name:"참치 샌드위치",required:["식빵","참치 통조림"],oneOf:[],optional:["오이","양배추","토마토","체다 치즈","달걀"],forbidden:["브라우니 믹스","스파게티 면","투게더 아이스크림"],idealMin:2,idealMax:5},
