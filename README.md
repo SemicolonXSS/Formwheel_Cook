@@ -41,6 +41,14 @@ node scripts/check-syntax.cjs
 3. 냄비·프라이팬 등의 도구 사용
 4. 조리 결과 확인
 
+### DINNER RUSH · 저녁 식당 대작전
+
+[영업 모드](https://semicolonxss.github.io/Formwheel_Cook/index.html?mode=dinner-rush)에서는 세 가지 난이도(5/6/9개 주문)로 손님이 차례로 도착합니다. 주문의 재료를 선택하고 냄비·프라이팬·작업대에 각각 한 주문을 동시에 조리하세요. 표시된 목표 시간 ±1초에 제공하면 조리 만점입니다. 주문당 재료·도구·조리 품질 최대 70점, 제공 속도 최대 30점이며 마감 전 제공하지 못하면 0점입니다. 잠시 멈춤 및 다시 준비를 지원합니다. 최고 기록은 별도의 브라우저 로컬 키에만 저장하고 일반·랜덤 솔로·배틀의 점수와 도감은 변경하지 않습니다.
+
+    node --test tests/dinner-rush.test.mjs tests/battle.test.cjs
+    # Playwright와 Chromium 설치 후 (시스템 브라우저는 FORMWHEEL_CHROMIUM에 지정 가능)
+    node tests/dinner-rush.browser.cjs
+
 ### 주요 기능
 
 - 다양한 재료

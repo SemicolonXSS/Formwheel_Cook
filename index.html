@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#fff8f1">
 <title>Cook | 무료 요리 시뮬레이터 게임 - Formwheel</title><meta name="description" content="재료를 자르고 섞고 가열해 나만의 요리를 만들어보세요. Formwheel Cook에서 무료로 요리 실험과 점수 도전을 즐길 수 있어요."><link rel="canonical" href="https://semicolonxss.github.io/Formwheel_Cook/">
 <link rel="stylesheet" href="./assets/styles.css?v=20261023-selection1">
+<link rel="stylesheet" href="./assets/dinner-rush.css?v=20261229">
 <link rel="stylesheet" href="https://semicolonxss.github.io/Formwheel/shared/formwheel-ui.css">
 <script defer src="https://semicolonxss.github.io/Formwheel/shared/formwheel-ui.js?v=20261027-level2-reveal"></script>
 <meta property="og:title" content="Cook · Formwheel">
@@ -13,7 +14,7 @@
 <meta property="og:image" content="https://semicolonxss.github.io/Formwheel/og-image.png">
 <link rel="stylesheet" href="assets/formwheel-brand.css?v=20261008-hub-logo">
 <link rel="icon" type="image/svg+xml" href="https://semicolonxss.github.io/Formwheel/assets/formwheel-favicon.svg">
-<script>if(new URLSearchParams(location.search).get("battleEmbed")==="1")document.documentElement.classList.add("battle-embed");</script><style>.battle-embed .topBtns a[href*="battle.html"],.battle-embed nav[aria-label="게임 모드 전환"]{display:none!important}</style><style>
+<script>if(new URLSearchParams(location.search).get("battleEmbed")==="1")document.documentElement.classList.add("battle-embed");else if(new URLSearchParams(location.search).get("mode")==="dinner-rush")document.documentElement.classList.add("dinner-rush-mode");</script><style>.battle-embed .topBtns a[href*="battle.html"],.battle-embed nav[aria-label="게임 모드 전환"]{display:none!important}</style><style>
 body.solo-arena{background:radial-gradient(ellipse at 50% 0%,#4a2349 0%,#19142e 48%,#0e1423 100%);color:#f8f5ed}
 .solo-arena .header{background:#191529!important;border-bottom:3px solid #e5b85c}
 .solo-arena .wrap{position:relative}
@@ -42,7 +43,17 @@ body.solo-arena{background:radial-gradient(ellipse at 50% 0%,#4a2349 0%,#19142e 
 <a class="logo fw-hub-logo" href="https://semicolonxss.github.io/Formwheel/" aria-label="FormWheel 메인으로 이동"><span class="fw-hub-form">Form</span><span class="fw-hub-icon" aria-hidden="true"></span><span class="fw-hub-wheel">Wheel</span></a>
 <div class="topBtns"><a class="topBtn" href="./battle.html" style="text-decoration:none;display:inline-flex;align-items:center">⚔️ 요리 배틀</a><button class="topBtn" id="tutorialBtn">🎓 튜토리얼</button><button class="topBtn" id="helpBtn">📖 설명서</button><button class="topBtn" id="undoBtn">↶ 되돌리기</button><button class="topBtn" id="resetBtn">새 요리</button></div>
 </header>
-<main class="wrap"><nav aria-label="게임 모드 전환" style="display:flex!important;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0 20px;padding:12px;background:#eef2ff;border:2px solid #9aacf9;border-radius:14px;position:relative;z-index:10"><span style="color:#263b70;font-weight:700">🎮 게임 모드</span><a href="./index.html" aria-current="page" style="background:#fff;color:#263b70;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:800;border:1px solid #a5b4fc">👤 일반 모드</a><a href="./battle.html" style="background:#435bd0;color:white;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:800;box-shadow:0 2px 8px #5b67ad55">⚔️ 배틀 모드로 전환 →</a></nav>
+<main class="wrap"><nav aria-label="게임 모드 전환" style="display:flex!important;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0 20px;padding:12px;background:#eef2ff;border:2px solid #9aacf9;border-radius:14px;position:relative;z-index:10"><span style="color:#263b70;font-weight:700">🎮 게임 모드</span><a href="./index.html" aria-current="page" style="background:#fff;color:#263b70;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:800;border:1px solid #a5b4fc">👤 일반 모드</a><a href="./battle.html" style="background:#435bd0;color:white;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:800;box-shadow:0 2px 8px #5b67ad55">⚔️ 배틀 모드로 전환 →</a><a id="dinnerRushLink" href="./index.html?mode=dinner-rush" style="background:#b73d30;color:white;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:800">🍽️ DINNER RUSH</a></nav>
+<section id="dinnerRush" aria-labelledby="dr-heading">
+<div class="dr-head"><div><div class="dr-kicker">COOK · DINNER RUSH</div><h1 id="dr-heading">🍽️ 저녁 식당 대작전</h1><p>손님 주문이 순서대로 도착해요. 냄비, 프라이팬, 작업대에서 동시에 조리하고 적정 시간에 제공하세요.</p></div><span class="dr-clock" aria-label="영업 시간">0:00</span></div>
+<div class="dr-controls"><label for="dr-level">난이도</label><select id="dr-level"><option value="lunch">점심 · 입문 (5주문)</option><option value="dinner">저녁 · 기본 (6주문)</option><option value="rush">피크타임 · 도전 (9주문)</option></select><button id="dr-start" type="button">영업 시작</button><button id="dr-pause" type="button" disabled>⏸ 잠시 멈춤</button><span class="dr-best"></span></div>
+<p class="dr-summary" aria-live="polite">준비 완료</p><p class="dr-status" role="status">영업을 시작하면 첫 주문이 들어옵니다.</p>
+<div class="dr-section"><h2>🧾 손님 주문</h2><p>요청 재료, 조리 도구와 목표 시간을 확인하세요. 제한 시간이 지나면 0점!</p><ol class="dr-orders"></ol></div>
+<div class="dr-section"><h2>🔥 조리 도구</h2><p>각 도구에서 동시에 한 주문씩 조리할 수 있어요. 목표 시간 ±1초에 제공하면 조리 만점입니다.</p><div class="dr-stations"></div></div>
+<div class="dr-section"><h2>🧺 재료 준비</h2><div class="dr-preparation"><p>주문을 선택해서 재료를 준비하세요.</p></div></div>
+<p>주문당 최대 100점(음식 품질 70 + 제공 속도 30). 최고 기록은 이 브라우저에만 저장되며 일반·랜덤 솔로·배틀 기록과 별개입니다. 탭을 벗어나면 시간은 자동으로 멈춰요.</p>
+</section>
+<script>if(document.documentElement.classList.contains("dinner-rush-mode")){document.querySelector("nav a[aria-current]").removeAttribute("aria-current");document.getElementById("dinnerRushLink").setAttribute("aria-current","page");}</script>
 <section class="panel" id="soloChallenge" style="margin:12px 0"><h2>🎲 랜덤 요리 챌린지 · 솔로</h2><p class="sub">배틀처럼 매 판 재료 10개와 100점 배점이 달라져요. 한 접시만 제출할 수 있어요.</p><button class="big" id="soloStart">랜덤 챌린지 시작</button> <button class="mini" id="soloExit" hidden>자유 모드로 돌아가기</button><p id="soloRules" class="sub" aria-live="polite"></p></section><section class="panel" id="cookbookPanel" style="margin:12px 0"><details><summary style="cursor:pointer;font-weight:800;font-size:1.1rem">📖 요리 도감 열기 / 닫기</summary><p class="sub" id="cookbookCount">도감 불러오는 중</p><p class="sub">요리를 접시에 담아 평가하면 자동 등록됩니다. 최고 점수와 발견 횟수가 이 브라우저에 저장됩니다.</p><div id="cookbookList" style="display:grid;gap:8px;max-height:380px;overflow:auto"></div></details></section><div class="hero"><div><h1>🍳 자유 요리 시뮬레이터</h1><p>재료를 꺼내고 손질·혼합·가열해서 원하는 음식을 직접 만들어 보세요.</p></div><div class="score">⭐ 점수 <span id="score">미평가</span> / 100</div></div>
 <section class="tutorialBar" id="tutorialBar" hidden aria-live="polite"><b id="tutorialTitle"></b><p id="tutorialText"></p><button class="mini" id="tutorialBack">이전</button> <button class="big" id="tutorialNext">다음</button> <button class="mini" id="tutorialEnd">닫기</button></section><div class="layout">
 <section class="panel"><h2>🥕 재료 보관함</h2><p class="sub">재료를 누르면 작업대에 하나씩 꺼냅니다.</p><label class="sub" for="ingredientSearch">재료 검색</label><input id="ingredientSearch" type="search" placeholder="이름 또는 종류 검색 (예: 치즈, 채소)" autocomplete="off"><p class="sub" id="ingredientCount" aria-live="polite"></p><div class="inventory" id="inventory"></div></section>
@@ -80,6 +91,7 @@ body.solo-arena{background:radial-gradient(ellipse at 50% 0%,#4a2349 0%,#19142e 
 </div></div>
 
 <script src="./assets/app.js?v=20261219-fr10"></script>
+<script type="module" src="./assets/dinner-rush-ui.mjs?v=20261229"></script>
 <script type="module" src="https://semicolonxss.github.io/Formwheel/shared/challenge-4050.js?v=20261011"></script>
 <script type="module" src="https://semicolonxss.github.io/Formwheel/assets/live-presence.js?v=20261017-duration"></script>
 <script type="module" src="./assets/cook-achievements.js?v=20261020-2"></script>

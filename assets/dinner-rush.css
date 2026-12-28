@@ -1,0 +1,41 @@
+/* Only applies to the new mode. Existing free, solo and embedded battle pages are left intact. */
+#dinnerRush{display:none}
+.dinner-rush-mode #dinnerRush{display:block}
+.dinner-rush-mode .wrap>:not(nav):not(#dinnerRush){display:none!important}
+.dinner-rush-mode .topBtns button{display:none}
+#dinnerRush{--dr-ink:#fef4dd;--dr-muted:#f4cdaa;--dr-card:#49271f;--dr-dark:#342019;--dr-accent:#ffce83;--dr-line:#865642;color:var(--dr-ink);background:radial-gradient(ellipse at top left,#79402a,#33221d 66%);border:1px solid #b17146;border-radius:20px;padding:clamp(12px,3vw,26px);box-shadow:0 12px 28px #5e2b242f}
+#dinnerRush h1,#dinnerRush h2,#dinnerRush h3,#dinnerRush p{color:inherit;margin:.5em 0}
+#dinnerRush h1{font-size:clamp(24px,5vw,40px);font-weight:900;letter-spacing:-.035em}
+#dinnerRush h2{font-size:20px}#dinnerRush h3{font-size:16px}
+#dinnerRush .dr-kicker{letter-spacing:.15em;color:#ffc985;font-size:12px;font-weight:900}
+#dinnerRush .dr-head{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#dinnerRush .dr-summary{font-size:clamp(16px,3vw,24px);font-weight:900}
+#dinnerRush .dr-clock{font:900 28px/1 ui-monospace,monospace;color:var(--dr-accent);padding:9px 13px;background:var(--dr-dark);border-radius:10px}
+#dinnerRush .dr-section{border:1px solid var(--dr-line);background:#42281f;border-radius:15px;padding:12px;margin-top:14px;min-width:0}
+#dinnerRush .dr-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+#dinnerRush button,#dinnerRush select{min-height:44px;max-width:100%;border:1px solid #bb886c;padding:8px 12px;border-radius:9px;font:inherit;font-weight:800;background:#584034;color:var(--dr-ink)}
+#dinnerRush select{color:var(--dr-ink)}
+#dinnerRush button:hover:not(:disabled){background:#75503c}
+#dinnerRush button[aria-pressed=true],#dinnerRush #dr-start,#dinnerRush .dr-serve{background:#ffce83;color:#39230f;border-color:#ffdeb2}
+#dinnerRush button:disabled{opacity:.52;cursor:not-allowed}
+#dinnerRush button:focus-visible,#dinnerRush select:focus-visible{outline:3px solid #a6edb1;outline-offset:3px}
+#dinnerRush .dr-orders,#dinnerRush .dr-stations{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+#dinnerRush .dr-order,#dinnerRush .dr-station{display:grid;align-content:start;gap:7px;min-width:0;padding:10px;background:var(--dr-dark);border:1px solid var(--dr-line);border-radius:10px;overflow-wrap:anywhere}
+#dinnerRush small,#dinnerRush .dr-best{color:var(--dr-muted)}
+#dinnerRush .dr-selected{border:2px solid var(--dr-accent)}
+#dinnerRush .dr-complete{border-color:#72a77a}
+#dinnerRush .dr-upcoming{opacity:.66}
+#dinnerRush .dr-ingredients{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,105px),1fr));gap:7px;margin:10px 0}
+#dinnerRush progress{width:100%;accent-color:#ffc985;height:12px}
+#dinnerRush .dr-ready{color:#a6edb1}
+#dinnerRush .dr-late{color:#ffb2a5}
+#dinnerRush .dr-status{min-height:2.5em;color:#ffdda4}
+@media(max-width:480px){#dinnerRush .dr-stations{grid-template-columns:1fr}#dinnerRush .dr-controls button{flex:1 1 auto}#dinnerRush .dr-orders{grid-template-columns:repeat(2,minmax(0,1fr))}#dinnerRush .dr-order{font-size:13px;padding:8px}}
+@media(max-width:600px){
+  #dinnerRush .dr-orders{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px}
+  #dinnerRush .dr-order{flex:0 0 min(78%,210px);scroll-snap-align:start}
+  #dinnerRush .dr-stations{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  #dinnerRush .dr-station{padding:7px;font-size:12px}
+  #dinnerRush .dr-station h3{font-size:13px}
+  #dinnerRush .dr-station button{font-size:12px;padding:5px}
+}
